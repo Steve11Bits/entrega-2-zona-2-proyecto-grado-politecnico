@@ -1,20 +1,69 @@
 {% extends 'base.html' %}
+{% block title %}Acceso · Zona 2 Tracker{% endblock %}
 {% block content %}
-<div class="container" style="max-width: 400px; margin-top: 10vh;">
-    <h1 style="color: var(--primary-color); text-align: center;">Zona 2 Tracker</h1>
-    <div class="card">
-        {% with messages = get_flashed_messages() %}
-          {% if messages %} <div style="color: var(--danger); margin-bottom: 15px; text-align:center;">{{ messages[0] }}</div> {% endif %}
-        {% endwith %}
-        <form action="{{ url_for('register') if register else url_for('login') }}" method="POST">
-            <label>Nombre de usuario</label> <input type="text" name="username" required autocomplete="off">
-            <label>Contraseña</label> <input type="password" name="password" required>
-            <button type="submit" class="btn" style="width: 100%;">{{ 'Crear cuenta' if register else 'Ingresar' }}</button>
-        </form>
-        <div style="margin-top: 15px; text-align: center;">
-            {% if register %} <a href="{{ url_for('index') }}" style="color: var(--primary-color);">Volver al inicio de sesión</a>
-            {% else %} <a href="{{ url_for('register') }}" style="color: var(--primary-color);">¿No tienes cuenta? Regístrate</a> {% endif %}
-        </div>
+<div style="margin-bottom: 1.5rem;">
+    <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.4rem;">
+        <span class="brand-badge" style="font-size:1rem; padding:0.25rem 0.65rem;">Z2</span>
+        <h1 style="margin:0; font-size:1.75rem; color:var(--primary-color);">Consulta tus sesiones, sin perder el detalle</h1>
     </div>
+    <p style="margin:0; color:var(--text-muted);">
+        Registro manual de trote y caminata con comparación frente a un intervalo teórico de Zona 2.
+    </p>
+</div>
+
+<div class="grid-2">
+    <section class="card" aria-labelledby="titulo-login">
+        <h2 id="titulo-login" style="margin-top:0; color:var(--primary-color);">Iniciar sesión</h2>
+        {% if errores_login.get('general') %}
+            <div class="alert alert-error" role="alert">{{ errores_login.get('general') }}</div>
+        {% endif %}
+        <form action="{{ url_for('login') }}" method="POST" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="field-group">
+                <label for="login_username">Nombre de usuario</label>
+                <input id="login_username" type="text" name="username" value="{{ login_username }}" required autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label for="login_password">Contraseña</label>
+                <input id="login_password" type="password" name="password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn" style="width:100%;">Ingresar</button>
+        </form>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro" style="margin-top:0; color:var(--primary-color);">Crear cuenta</h2>
+        <form action="{{ url_for('register') }}" method="POST" novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="field-group">
+                <label for="reg_username">Nombre de usuario</label>
+                <input id="reg_username" type="text" name="username" value="{{ register_username }}" required autocomplete="username">
+                <div class="field-help">Entre 3 y 30 caracteres: letras, números o guion bajo.</div>
+                {% if errores_registro.get('username') %}
+                    <div class="field-error">{{ errores_registro.get('username') }}</div>
+                {% endif %}
+            </div>
+            <div class="field-group">
+                <label for="reg_password">Contraseña</label>
+                <input id="reg_password" type="password" name="password" required autocomplete="new-password">
+                <div class="field-help">Entre 12 y 128 caracteres.</div>
+                {% if errores_registro.get('password') %}
+                    <div class="field-error">{{ errores_registro.get('password') }}</div>
+                {% endif %}
+            </div>
+            <div class="field-group">
+                <label for="reg_confirm">Confirmar contraseña</label>
+                <input id="reg_confirm" type="password" name="confirm_password" required autocomplete="new-password">
+                {% if errores_registro.get('confirm_password') %}
+                    <div class="field-error">{{ errores_registro.get('confirm_password') }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="btn" style="width:100%;">Crear cuenta</button>
+        </form>
+    </section>
+</div>
+
+<div class="alert alert-info">
+    Prototipo académico local. En las pruebas se emplean perfiles ficticios; no se solicita correo electrónico ni información clínica.
 </div>
 {% endblock %}

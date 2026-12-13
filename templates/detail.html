@@ -1,37 +1,84 @@
 {% extends 'base.html' %}
+{% block title %}{{ 'Detalle ' ~ s.codigo if s else 'Registro no disponible' }} · Zona 2 Tracker{% endblock %}
 {% block content %}
-<nav class="navbar"><h2>Zona 2</h2><div><a href="{{ url_for('dashboard') }}">← Volver al Historial</a></div></nav>
-<div class="container" style="display:flex; gap:20px; flex-wrap:wrap;">
-    <div class="card" style="flex:2; min-width:300px;">
-        <h2 style="margin-top:0;">Detalle de la sesión</h2>
-        <p style="color:var(--text-muted);">{{ s.fecha }} · {{ s.actividad }}</p>
-        <hr style="border-color:var(--border-color);">
-        <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
-            <div><strong>Duración</strong><br>{{ s.minutos }} minutos</div>
-            <div style="text-align:right;"><strong>Edad en sesión</strong><br>{{ s.edad }} años</div>
-        </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
-            <div><strong>Promedio</strong><br>{{ s.promedio }} lpm</div>
-            <div style="text-align:right;"><strong>Máxima teórica</strong><br>{{ s.maxima }} lpm</div>
-        </div>
-        <div style="background:var(--bg-color); padding:15px; border-radius:4px; border: 1px solid var(--border-color);">
-            <strong style="color:var(--primary-color);">{{ s.clasificacion }} del intervalo teórico</strong><br>
-            {{ s.lim_inf }} ≤ {{ s.promedio }} ≤ {{ s.lim_sup }} latidos/min.<br>
-            <small style="color:var(--text-muted);">Referencia: 60%-70% de (220 - edad). No valida intensidad fisiológica.</small>
-        </div>
-        <div style="margin-top:20px; display:flex; gap:10px;">
-            <a href="{{ url_for('edit_session', id=s.id) }}" class="btn">Corregir</a>
-            <button onclick="document.getElementById('delConfirm').style.display='block'" class="btn btn-danger">Eliminar</button>
-        </div>
+{% if error_no_disponible %}
+<div class="card" style="text-align:center; padding:2rem;">
+    <h1 style="margin-top:0; color:var(--danger);">{{ error_no_disponible }}</h1>
+    <p style="color:var(--text-muted);">El registro solicitado no existe o no pertenece a tu cuenta.</p>
+    <a href="{{ url_for('dashboard') }}" class="btn">Volver al historial</a>
+</div>
+{% else %}
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+    <div>
+        <h1 style="margin:0; font-size:1.6rem; color:var(--primary-color);">Detalle de la sesión {{ s.codigo }}</h1>
+        <p style="margin:0.2rem 0 0; color:var(--text-muted);">{{ s.fecha }} · {{ s.actividad }}</p>
     </div>
-    
-    <div class="card" id="delConfirm" style="flex:1; min-width:250px; display:none; border-color:var(--danger);">
-        <h3 style="color:var(--danger); margin-top:0;">¿Eliminar esta sesión?</h3>
-        <p>Se eliminará únicamente este registro. Las demás sesiones del día se conservarán.</p>
-        <form method="POST" style="display:flex; gap:10px; margin-top:20px;">
-            <button type="button" onclick="document.getElementById('delConfirm').style.display='none'" class="btn" style="background:transparent; border:1px solid var(--text-muted); color:var(--text-main);">Cancelar</button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">← Volver</a>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h2 style="margin-top:0; font-size:1.2rem;">Datos del registro</h2>
+        <div class="grid-2" style="margin-bottom:1rem;">
+            <div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Duración</div>
+                <div style="font-size:1.15rem; font-weight:700;">{{ s.minutos_texto }} minutos</div>
+            </div>
+            <div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Edad en esta sesión</div>
+                <div style="font-size:1.15rem; font-weight:700;">{{ s.edad }} años</div>
+            </div>
+            <div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Promedio registrado</div>
+                <div style="font-size:1.15rem; font-weight:700; color:var(--primary-color);">{{ s.promedio_exacto }} latidos/min</div>
+            </div>
+            <div>
+                <div style="font-size:0.82rem; color:var(--text-muted);">Máxima teórica</div>
+                <div style="font-size:1.15rem; font-weight:700;">{{ s.maxima_texto }} latidos/min</div>
+            </div>
+        </div>
+
+        <div class="alert" style="margin-bottom:1rem;">
+            <strong>{{ s.etiqueta_teorica }}</strong><br>
+            Intervalo teórico: {{ s.lim_inf_texto }}–{{ s.lim_sup_texto }} latidos/min (se incluyen ambos límites).<br>
+            <small style="color:var(--text-muted);">Referencia: 60 %–70 % de (220 − edad). Esta comparación no valida intensidad fisiológica.</small>
+        </div>
+
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="{{ url_for('edit_session', id=s.id) }}" class="btn">Corregir</a>
+            <button type="button" id="btnAbrirEliminar" class="btn btn-danger">Eliminar</button>
+        </div>
+    </section>
+
+    <section class="card" id="panelEliminar" style="display:none; border-color:var(--danger);" aria-labelledby="titulo-eliminar">
+        <div style="font-size:0.78rem; color:var(--danger); font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
+            Confirmación requerida
+        </div>
+        <h2 id="titulo-eliminar" style="margin:0.35rem 0 0.75rem; font-size:1.25rem; color:var(--danger);">
+            ¿Eliminar esta sesión?
+        </h2>
+        <p style="margin-top:0;">
+            Se eliminará únicamente la sesión <strong>{{ s.codigo }}</strong> del <strong>{{ s.fecha }}</strong>.
+            Las demás sesiones del día se conservarán.
+        </p>
+        <form method="POST" action="{{ url_for('delete_session', id=s.id) }}" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="button" id="btnCancelarEliminar" class="btn btn-secondary">Cancelar</button>
             <button type="submit" class="btn btn-danger">Sí, eliminar</button>
         </form>
-    </div>
+    </section>
 </div>
+
+<script>
+(function () {
+    const panel = document.getElementById('panelEliminar');
+    document.getElementById('btnAbrirEliminar').addEventListener('click', function () {
+        panel.style.display = 'block';
+    });
+    document.getElementById('btnCancelarEliminar').addEventListener('click', function () {
+        panel.style.display = 'none';
+    });
+})();
+</script>
+{% endif %}
 {% endblock %}

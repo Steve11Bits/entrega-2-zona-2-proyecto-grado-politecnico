@@ -1,27 +1,82 @@
 {% extends 'base.html' %}
+{% block title %}Resumen por día · Zona 2 Tracker{% endblock %}
 {% block content %}
-<nav class="navbar">
-    <h2>Zona 2</h2>
-    <div><a href="{{ url_for('dashboard') }}">← Volver al Historial</a></div>
-</nav>
-<div class="container">
-    <h2 style="color: var(--primary-color);">Resumen por Día</h2>
-    <p style="color: var(--text-muted);">Totalización de los registros filtrados. No se calcula una media cardíaca diaria artificial.</p>
-    <div style="display:flex; flex-direction:column; gap:15px;">
-        {% for r in resumen %}
-        <div class="card" style="margin-bottom:0; display:flex; justify-content:space-between;">
-            <div>
-                <h3 style="margin:0;">{{ r.fecha }}</h3>
-                <p style="margin:5px 0 0 0; color:var(--text-muted);">Sesiones: <strong>{{ r.cantidad }}</strong></p>
-            </div>
-            <div style="text-align:right;">
-                <h3 style="margin:0;">{{ r.minutos }} min</h3>
-                <p style="margin:5px 0 0 0; color:var(--text-muted);">Duración total</p>
-            </div>
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+    <div>
+        <h1 style="margin:0; font-size:1.6rem; color:var(--primary-color);">Resumen por día</h1>
+        <p style="margin:0.2rem 0 0; color:var(--text-muted);">
+            Filtro activo: {{ actividad }}{% if desde or hasta %} · {{ desde or 'inicio' }} a {{ hasta or 'hoy' }}{% else %} · Todas las fechas{% endif %}
+        </p>
+    </div>
+    <a href="{{ url_for('dashboard', desde=desde, hasta=hasta, actividad=actividad) }}" class="btn btn-secondary">← Volver al historial</a>
+</div>
+
+{% if error_filtro %}
+    <div class="alert alert-error" role="alert">{{ error_filtro }}</div>
+{% endif %}
+
+<div class="grid-2" style="margin-bottom:1.25rem;">
+    <div class="card" style="margin-bottom:0;">
+        <div style="font-size:0.85rem; color:var(--text-muted);">Sesiones del conjunto filtrado</div>
+        <div style="font-size:1.75rem; font-weight:800; color:var(--primary-color); margin-top:0.2rem;">{{ total_sesiones }}</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+        <div style="font-size:0.85rem; color:var(--text-muted);">Duración total acumulada</div>
+        <div style="font-size:1.75rem; font-weight:800; margin-top:0.2rem;">{{ total_minutos_texto }} minutos</div>
+    </div>
+</div>
+
+{% for dia in resumen %}
+<section class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border-color); margin-bottom:1rem;">
+        <h2 style="margin:0; font-size:1.2rem; color:var(--primary-color);">{{ dia.fecha }}</h2>
+        <div style="font-size:0.95rem;">
+            <strong>{{ dia.cantidad }}</strong> {{ 'sesión' if dia.cantidad == 1 else 'sesiones' }} ·
+            <strong>{{ dia.minutos_texto }} minutos</strong> totales
         </div>
-        {% else %}
-        <div class="card"><p style="text-align:center; color:var(--text-muted);">No hay agrupaciones para estos filtros.</p></div>
+    </div>
+
+    <div class="grid-2">
+        {% for s in dia.sesiones %}
+        <article style="background:var(--bg-color); border:1px solid var(--border-color); border-radius:8px; padding:1rem;">
+            <div style="font-size:0.82rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em;">
+                SESIÓN {{ s.codigo }} · {{ s.actividad }}
+            </div>
+            <div style="font-size:1.2rem; font-weight:700; margin:0.3rem 0 0.75rem;">{{ s.minutos_texto }} minutos</div>
+            <div style="display:flex; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem; font-size:0.92rem;">
+                <div>
+                    <div style="color:var(--text-muted); font-size:0.8rem;">Promedio</div>
+                    <strong>{{ s.promedio_resumen }} latidos/min</strong>
+                </div>
+                <div>
+                    <div style="color:var(--text-muted); font-size:0.8rem;">Edad de la sesión</div>
+                    <strong>{{ s.edad }} años</strong>
+                </div>
+            </div>
+            <div style="margin-bottom:0.75rem;">
+                {% if s.clasificacion == 'Dentro' %}
+                    <span class="badge badge-dentro">{{ s.etiqueta_teorica }}</span>
+                {% elif s.clasificacion == 'Inferior' %}
+                    <span class="badge badge-inferior">{{ s.etiqueta_teorica }}</span>
+                {% else %}
+                    <span class="badge badge-superior">{{ s.etiqueta_teorica }}</span>
+                {% endif %}
+                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">
+                    Referencia: {{ s.lim_inf_texto }}–{{ s.lim_sup_texto }} latidos/min
+                </div>
+            </div>
+            <a href="{{ url_for('session_detail', id=s.id) }}" class="btn btn-secondary" style="padding:0.45rem 0.85rem; font-size:0.88rem;">Ver detalle</a>
+        </article>
         {% endfor %}
     </div>
+</section>
+{% else %}
+<div class="card" style="text-align:center; color:var(--text-muted); padding:2rem;">
+    No hay sesiones para estos filtros. Los agregados permanecen en cero sin crear registros ficticios.
+</div>
+{% endfor %}
+
+<div class="alert alert-info">
+    Se suman sesiones y minutos del conjunto filtrado. No se calcula una frecuencia cardíaca promedio diaria que reemplace cada registro.
 </div>
 {% endblock %}

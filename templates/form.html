@@ -1,22 +1,148 @@
 {% extends 'base.html' %}
+{% block title %}{{ 'Corregir sesión' if modo == 'editar' else 'Nueva sesión' }} · Zona 2 Tracker{% endblock %}
 {% block content %}
-<nav class="navbar"><h2>Zona 2</h2><div><a href="{{ url_for('dashboard') }}">← Volver al Historial</a></div></nav>
-<div class="container"><div class="card" style="max-width:500px; margin:0 auto;">
-    <h3 style="margin-top:0;">{{ 'Corregir' if s else 'Nueva' }} Sesión</h3>
-    <form method="POST">
-        <label>Fecha de la sesión</label> <input type="date" name="fecha" value="{{ s.fecha_sesion if s else '' }}" required>
-        <label>Actividad</label> 
-        <select name="actividad" required>
-            <option value="Trote" {% if s and s.tipo_actividad=='Trote' %}selected{% endif %}>Trote</option>
-            <option value="Caminata" {% if s and s.tipo_actividad=='Caminata' %}selected{% endif %}>Caminata</option>
-        </select>
-        <label>Edad al realizar la sesión (años)</label> <input type="number" name="edad" min="18" value="{{ s.edad_sesion if s else '' }}" required>
-        <label>Duración (minutos)</label> <input type="number" step="0.01" name="duracion" value="{{ s.duracion if s else '' }}" required>
-        <label>Frecuencia cardíaca promedio (latidos/min)</label> <input type="number" step="0.01" name="promedio" value="{{ s.promedio if s else '' }}" required>
-        <div style="display:flex; gap:10px; margin-top:20px;">
-            <button type="submit" class="btn" style="flex:1;">Guardar</button>
-            <a href="{{ url_for('dashboard') }}" class="btn" style="background:transparent; border:1px solid var(--text-muted); color:var(--text-main); flex:1;">Cancelar</a>
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+    <div>
+        <h1 style="margin:0; font-size:1.55rem; color:var(--primary-color);">
+            {{ 'Corregir sesión S%02d'|format(sesion_id) if modo == 'editar' else 'Nueva sesión' }}
+        </h1>
+        <p style="margin:0.2rem 0 0; color:var(--text-muted);">Completa los datos de una actividad ya realizada.</p>
+    </div>
+    <a href="{{ url_for('session_detail', id=sesion_id) if modo == 'editar' else url_for('dashboard') }}" class="btn btn-secondary">Volver</a>
+</div>
+
+<div class="card">
+    <form id="sessionForm" method="POST" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="grid-2">
+            <div class="field-group">
+                <label for="fecha">Fecha de la sesión</label>
+                <input id="fecha" type="date" name="fecha" value="{{ valores.fecha }}" required>
+                {% if errores.get('fecha') %}<div class="field-error">{{ errores.get('fecha') }}</div>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="actividad">Actividad</label>
+                <select id="actividad" name="actividad" required>
+                    <option value="Trote" {% if valores.actividad == 'Trote' %}selected{% endif %}>Trote</option>
+                    <option value="Caminata" {% if valores.actividad == 'Caminata' %}selected{% endif %}>Caminata</option>
+                </select>
+                {% if errores.get('actividad') %}<div class="field-error">{{ errores.get('actividad') }}</div>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="duracion">Duración (minutos)</label>
+                <input id="duracion" type="text" inputmode="decimal" name="duracion" value="{{ valores.duracion }}" placeholder="Ej. 40 o 40,25" required>
+                <div class="field-help">Positiva; admite hasta dos decimales.</div>
+                {% if errores.get('duracion') %}<div class="field-error">{{ errores.get('duracion') }}</div>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="edad">Edad al realizar la sesión (años)</label>
+                <input id="edad" type="number" name="edad" min="18" max="219" step="1" value="{{ valores.edad }}" placeholder="Ej. 30" required>
+                <div class="field-help">Se conserva en este registro; no se sobrescribe después.</div>
+                {% if errores.get('edad') %}<div class="field-error">{{ errores.get('edad') }}</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label for="promedio">Frecuencia cardíaca promedio (latidos/min)</label>
+            <input id="promedio" type="text" inputmode="decimal" name="promedio" value="{{ valores.promedio }}" placeholder="Ej. 120 o 133,01" required>
+            <div class="field-help">Promedio de esta sesión; admite hasta dos decimales.</div>
+            {% if errores.get('promedio') %}<div class="field-error">{{ errores.get('promedio') }}</div>{% endif %}
+        </div>
+
+        <div class="grid-3" style="margin: 1.25rem 0;">
+            <div style="background:var(--bg-color); border:1px solid var(--border-color); border-radius:8px; padding:0.9rem;">
+                <div style="font-size:0.82rem; color:var(--text-muted);">Máxima teórica</div>
+                <div id="prevMaxima" style="font-size:1.25rem; font-weight:700; color:var(--primary-color); margin-top:0.2rem;">—</div>
+            </div>
+            <div style="background:var(--bg-color); border:1px solid var(--border-color); border-radius:8px; padding:0.9rem;">
+                <div style="font-size:0.82rem; color:var(--text-muted);">Referencia teórica de Zona 2</div>
+                <div id="prevIntervalo" style="font-size:1.25rem; font-weight:700; margin-top:0.2rem;">—</div>
+            </div>
+            <div style="background:var(--bg-color); border:1px solid var(--border-color); border-radius:8px; padding:0.9rem;">
+                <div style="font-size:0.82rem; color:var(--text-muted);">Comparación del promedio</div>
+                <div id="prevClasificacion" style="font-size:1.1rem; font-weight:700; margin-top:0.2rem;">—</div>
+            </div>
+        </div>
+        <p class="field-help" style="margin-top:-0.5rem; margin-bottom:1.15rem;">
+            Vista previa orientativa. El servidor comprobará y recalculará los datos exactos al guardar.
+        </p>
+
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button id="btnGuardar" type="submit" class="btn">
+                {{ 'Guardar cambios' if modo == 'editar' else 'Guardar sesión' }}
+            </button>
+            <a href="{{ url_for('session_detail', id=sesion_id) if modo == 'editar' else url_for('dashboard') }}" class="btn btn-secondary">Cancelar</a>
         </div>
     </form>
-</div></div>
+</div>
+
+<script>
+(function () {
+    const edadInput = document.getElementById('edad');
+    const promInput = document.getElementById('promedio');
+    const prevMax = document.getElementById('prevMaxima');
+    const prevInt = document.getElementById('prevIntervalo');
+    const prevCla = document.getElementById('prevClasificacion');
+    const form = document.getElementById('sessionForm');
+    const btnGuardar = document.getElementById('btnGuardar');
+
+    function parseCentesimas(raw) {
+        const txt = String(raw || '').trim().replace(',', '.');
+        if (!/^\d+(\.\d{1,2})?$/.test(txt)) return null;
+        const partes = txt.split('.');
+        const ent = parseInt(partes[0], 10);
+        const dec = partes[1] ? parseInt(partes[1].padEnd(2, '0'), 10) : 0;
+        const total = ent * 100 + dec;
+        return total > 0 ? total : null;
+    }
+
+    function fmt1(cent) {
+        return (cent / 100).toFixed(1).replace('.', ',');
+    }
+
+    function actualizarVistaPrevia() {
+        const edadStr = String(edadInput.value || '').trim();
+        if (!/^\d+$/.test(edadStr)) {
+            prevMax.textContent = '—';
+            prevInt.textContent = '—';
+            prevCla.textContent = '—';
+            return;
+        }
+        const edad = parseInt(edadStr, 10);
+        const m = 220 - edad;
+        if (edad < 18 || m <= 0) {
+            prevMax.textContent = '—';
+            prevInt.textContent = '—';
+            prevCla.textContent = '—';
+            return;
+        }
+        const l100 = 60 * m;
+        const u100 = 70 * m;
+        prevMax.textContent = m + ',0 latidos/min';
+        prevInt.textContent = fmt1(l100) + '–' + fmt1(u100);
+
+        const p100 = parseCentesimas(promInput.value);
+        if (p100 === null) {
+            prevCla.textContent = '—';
+            return;
+        }
+        if (p100 < l100) prevCla.textContent = 'Inferior al intervalo';
+        else if (p100 > u100) prevCla.textContent = 'Superior al intervalo';
+        else prevCla.textContent = 'Dentro del intervalo';
+    }
+
+    edadInput.addEventListener('input', actualizarVistaPrevia);
+    promInput.addEventListener('input', actualizarVistaPrevia);
+    actualizarVistaPrevia();
+
+    form.addEventListener('submit', function () {
+        btnGuardar.disabled = true;
+        btnGuardar.textContent = 'Guardando...';
+    });
+})();
+</script>
 {% endblock %}
