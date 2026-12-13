@@ -1,0 +1,1144 @@
+{
+  "metadata": {
+    "etiqueta": "CONJUNTO_SIMULADO_SIN_PERSONAS_REALES",
+    "descripcion": "6 perfiles ficticios y 60 sesiones válidas en una ventana de 30 días para validación técnica (OE4 / CP30).",
+    "ventana_inicio": "2026-10-01",
+    "ventana_fin": "2026-10-30",
+    "dias_ventana": 30,
+    "total_perfiles": 6,
+    "total_sesiones": 60,
+    "conteo_actividades": {
+      "Trote": 31,
+      "Caminata": 29
+    },
+    "conteo_clasificaciones": {
+      "Inferior": 12,
+      "Dentro": 35,
+      "Superior": 13
+    }
+  },
+  "perfiles": [
+    {
+      "alias": "U01",
+      "username": "perfil_sim_01",
+      "password": "ClaveSimulada01!",
+      "edad_base": 30
+    },
+    {
+      "alias": "U02",
+      "username": "perfil_sim_02",
+      "password": "ClaveSimulada02!",
+      "edad_base": 40
+    },
+    {
+      "alias": "U03",
+      "username": "perfil_sim_03",
+      "password": "ClaveSimulada03!",
+      "edad_base": 37
+    },
+    {
+      "alias": "U04",
+      "username": "perfil_sim_04",
+      "password": "ClaveSimulada04!",
+      "edad_base": 24
+    },
+    {
+      "alias": "U05",
+      "username": "perfil_sim_05",
+      "password": "ClaveSimulada05!",
+      "edad_base": 48
+    },
+    {
+      "alias": "U06",
+      "username": "perfil_sim_06",
+      "password": "ClaveSimulada06!",
+      "edad_base": 55
+    }
+  ],
+  "sesiones": [
+    {
+      "codigo_simulado": "SIM01",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-01",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 30,
+      "duracion_str": "30",
+      "promedio_str": "110",
+      "duracion_centiminutos": 3000,
+      "fc_promedio_centesimas": 11000,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM02",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-01",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 30,
+      "duracion_str": "40",
+      "promedio_str": "120",
+      "duracion_centiminutos": 4000,
+      "fc_promedio_centesimas": 12000,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM03",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-02",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 30,
+      "duracion_str": "35",
+      "promedio_str": "140",
+      "duracion_centiminutos": 3500,
+      "fc_promedio_centesimas": 14000,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM04",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-03",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 30,
+      "duracion_str": "25",
+      "promedio_str": "114",
+      "duracion_centiminutos": 2500,
+      "fc_promedio_centesimas": 11400,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM05",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-03",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 30,
+      "duracion_str": "45",
+      "promedio_str": "133",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 13300,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM06",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-08",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 30,
+      "duracion_str": "40.25",
+      "promedio_str": "133.01",
+      "duracion_centiminutos": 4025,
+      "fc_promedio_centesimas": 13301,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM07",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-12",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 30,
+      "duracion_str": "32.50",
+      "promedio_str": "113.99",
+      "duracion_centiminutos": 3250,
+      "fc_promedio_centesimas": 11399,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM08",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-15",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 30,
+      "duracion_str": "10.01",
+      "promedio_str": "118",
+      "duracion_centiminutos": 1001,
+      "fc_promedio_centesimas": 11800,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM09",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-15",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 30,
+      "duracion_str": "10.02",
+      "promedio_str": "126.50",
+      "duracion_centiminutos": 1002,
+      "fc_promedio_centesimas": 12650,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM10",
+      "username": "perfil_sim_01",
+      "fecha_sesion": "2026-10-25",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 30,
+      "duracion_str": "28",
+      "promedio_str": "195",
+      "duracion_centiminutos": 2800,
+      "fc_promedio_centesimas": 19500,
+      "oraculo_esperado": {
+        "maxima": 190,
+        "lim_inf": 114.0,
+        "lim_sup": 133.0,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM11",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-01",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 40,
+      "duracion_str": "20",
+      "promedio_str": "108",
+      "duracion_centiminutos": 2000,
+      "fc_promedio_centesimas": 10800,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM12",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-05",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 40,
+      "duracion_str": "38",
+      "promedio_str": "118",
+      "duracion_centiminutos": 3800,
+      "fc_promedio_centesimas": 11800,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM13",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-07",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 40,
+      "duracion_str": "45",
+      "promedio_str": "105.50",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 10550,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM14",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-10",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 40,
+      "duracion_str": "50",
+      "promedio_str": "126",
+      "duracion_centiminutos": 5000,
+      "fc_promedio_centesimas": 12600,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM15",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-10",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 40,
+      "duracion_str": "22.5",
+      "promedio_str": "102",
+      "duracion_centiminutos": 2250,
+      "fc_promedio_centesimas": 10200,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM16",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-14",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 40,
+      "duracion_str": "42",
+      "promedio_str": "126.01",
+      "duracion_centiminutos": 4200,
+      "fc_promedio_centesimas": 12601,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM17",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-19",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 40,
+      "duracion_str": "35",
+      "promedio_str": "115",
+      "duracion_centiminutos": 3500,
+      "fc_promedio_centesimas": 11500,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM18",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-22",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 40,
+      "duracion_str": "48",
+      "promedio_str": "132",
+      "duracion_centiminutos": 4800,
+      "fc_promedio_centesimas": 13200,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM19",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-26",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 40,
+      "duracion_str": "30",
+      "promedio_str": "110.25",
+      "duracion_centiminutos": 3000,
+      "fc_promedio_centesimas": 11025,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM20",
+      "username": "perfil_sim_02",
+      "fecha_sesion": "2026-10-30",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 40,
+      "duracion_str": "55",
+      "promedio_str": "122",
+      "duracion_centiminutos": 5500,
+      "fc_promedio_centesimas": 12200,
+      "oraculo_esperado": {
+        "maxima": 180,
+        "lim_inf": 108.0,
+        "lim_sup": 126.0,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM21",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-02",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 37,
+      "duracion_str": "30",
+      "promedio_str": "109.79",
+      "duracion_centiminutos": 3000,
+      "fc_promedio_centesimas": 10979,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM22",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-04",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 37,
+      "duracion_str": "40",
+      "promedio_str": "109.8",
+      "duracion_centiminutos": 4000,
+      "fc_promedio_centesimas": 10980,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM23",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-06",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 37,
+      "duracion_str": "45",
+      "promedio_str": "128.1",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 12810,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM24",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-09",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 37,
+      "duracion_str": "36",
+      "promedio_str": "128.11",
+      "duracion_centiminutos": 3600,
+      "fc_promedio_centesimas": 12811,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM25",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-11",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 37,
+      "duracion_str": "25",
+      "promedio_str": "104",
+      "duracion_centiminutos": 2500,
+      "fc_promedio_centesimas": 10400,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM26",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-11",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 37,
+      "duracion_str": "33.75",
+      "promedio_str": "121",
+      "duracion_centiminutos": 3375,
+      "fc_promedio_centesimas": 12100,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM27",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-17",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 37,
+      "duracion_str": "50",
+      "promedio_str": "115.40",
+      "duracion_centiminutos": 5000,
+      "fc_promedio_centesimas": 11540,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM28",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-21",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 37,
+      "duracion_str": "41",
+      "promedio_str": "136",
+      "duracion_centiminutos": 4100,
+      "fc_promedio_centesimas": 13600,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM29",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-24",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 37,
+      "duracion_str": "28",
+      "promedio_str": "112",
+      "duracion_centiminutos": 2800,
+      "fc_promedio_centesimas": 11200,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM30",
+      "username": "perfil_sim_03",
+      "fecha_sesion": "2026-10-29",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 37,
+      "duracion_str": "44",
+      "promedio_str": "124.5",
+      "duracion_centiminutos": 4400,
+      "fc_promedio_centesimas": 12450,
+      "oraculo_esperado": {
+        "maxima": 183,
+        "lim_inf": 109.8,
+        "lim_sup": 128.1,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM31",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-01",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 24,
+      "duracion_str": "35",
+      "promedio_str": "125",
+      "duracion_centiminutos": 3500,
+      "fc_promedio_centesimas": 12500,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM32",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-03",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 24,
+      "duracion_str": "40",
+      "promedio_str": "112",
+      "duracion_centiminutos": 4000,
+      "fc_promedio_centesimas": 11200,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM33",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-06",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 24,
+      "duracion_str": "50",
+      "promedio_str": "137.2",
+      "duracion_centiminutos": 5000,
+      "fc_promedio_centesimas": 13720,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM34",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-08",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 24,
+      "duracion_str": "30",
+      "promedio_str": "117.6",
+      "duracion_centiminutos": 3000,
+      "fc_promedio_centesimas": 11760,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM35",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-13",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 24,
+      "duracion_str": "42.5",
+      "promedio_str": "145",
+      "duracion_centiminutos": 4250,
+      "fc_promedio_centesimas": 14500,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM36",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-16",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 24,
+      "duracion_str": "20",
+      "promedio_str": "110",
+      "duracion_centiminutos": 2000,
+      "fc_promedio_centesimas": 11000,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM37",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-16",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 24,
+      "duracion_str": "35",
+      "promedio_str": "130",
+      "duracion_centiminutos": 3500,
+      "fc_promedio_centesimas": 13000,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM38",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-20",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 24,
+      "duracion_str": "60",
+      "promedio_str": "137.21",
+      "duracion_centiminutos": 6000,
+      "fc_promedio_centesimas": 13721,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM39",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-23",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 24,
+      "duracion_str": "45",
+      "promedio_str": "117.59",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 11759,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM40",
+      "username": "perfil_sim_04",
+      "fecha_sesion": "2026-10-28",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 24,
+      "duracion_str": "38",
+      "promedio_str": "129.8",
+      "duracion_centiminutos": 3800,
+      "fc_promedio_centesimas": 12980,
+      "oraculo_esperado": {
+        "maxima": 196,
+        "lim_inf": 117.6,
+        "lim_sup": 137.2,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM41",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-02",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 48,
+      "duracion_str": "45",
+      "promedio_str": "103.2",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 10320,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM42",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-05",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 48,
+      "duracion_str": "32",
+      "promedio_str": "115",
+      "duracion_centiminutos": 3200,
+      "fc_promedio_centesimas": 11500,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM43",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-09",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 48,
+      "duracion_str": "55",
+      "promedio_str": "98.5",
+      "duracion_centiminutos": 5500,
+      "fc_promedio_centesimas": 9850,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM44",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-12",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 48,
+      "duracion_str": "40",
+      "promedio_str": "120.4",
+      "duracion_centiminutos": 4000,
+      "fc_promedio_centesimas": 12040,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM45",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-18",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 48,
+      "duracion_str": "30",
+      "promedio_str": "108",
+      "duracion_centiminutos": 3000,
+      "fc_promedio_centesimas": 10800,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM46",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-18",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 48,
+      "duracion_str": "25",
+      "promedio_str": "125",
+      "duracion_centiminutos": 2500,
+      "fc_promedio_centesimas": 12500,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM47",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-21",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 48,
+      "duracion_str": "50",
+      "promedio_str": "111.15",
+      "duracion_centiminutos": 5000,
+      "fc_promedio_centesimas": 11115,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM48",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-24",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 48,
+      "duracion_str": "37",
+      "promedio_str": "120.41",
+      "duracion_centiminutos": 3700,
+      "fc_promedio_centesimas": 12041,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM49",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-27",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 48,
+      "duracion_str": "40",
+      "promedio_str": "103.19",
+      "duracion_centiminutos": 4000,
+      "fc_promedio_centesimas": 10319,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM50",
+      "username": "perfil_sim_05",
+      "fecha_sesion": "2026-10-30",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 48,
+      "duracion_str": "45",
+      "promedio_str": "116",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 11600,
+      "oraculo_esperado": {
+        "maxima": 172,
+        "lim_inf": 103.2,
+        "lim_sup": 120.4,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM51",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-01",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 55,
+      "duracion_str": "40",
+      "promedio_str": "99",
+      "duracion_centiminutos": 4000,
+      "fc_promedio_centesimas": 9900,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM52",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-04",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 55,
+      "duracion_str": "50",
+      "promedio_str": "105",
+      "duracion_centiminutos": 5000,
+      "fc_promedio_centesimas": 10500,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM53",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-07",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 55,
+      "duracion_str": "30",
+      "promedio_str": "115.5",
+      "duracion_centiminutos": 3000,
+      "fc_promedio_centesimas": 11550,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM54",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-11",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 55,
+      "duracion_str": "35",
+      "promedio_str": "95.25",
+      "duracion_centiminutos": 3500,
+      "fc_promedio_centesimas": 9525,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Inferior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM55",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-14",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 55,
+      "duracion_str": "28",
+      "promedio_str": "121",
+      "duracion_centiminutos": 2800,
+      "fc_promedio_centesimas": 12100,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM56",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-19",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 55,
+      "duracion_str": "45",
+      "promedio_str": "108.5",
+      "duracion_centiminutos": 4500,
+      "fc_promedio_centesimas": 10850,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM57",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-22",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 55,
+      "duracion_str": "20",
+      "promedio_str": "101",
+      "duracion_centiminutos": 2000,
+      "fc_promedio_centesimas": 10100,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM58",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-22",
+      "tipo_actividad": "Trote",
+      "edad_sesion": 55,
+      "duracion_str": "25",
+      "promedio_str": "114",
+      "duracion_centiminutos": 2500,
+      "fc_promedio_centesimas": 11400,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Dentro"
+      }
+    },
+    {
+      "codigo_simulado": "SIM59",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-26",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 55,
+      "duracion_str": "60",
+      "promedio_str": "115.51",
+      "duracion_centiminutos": 6000,
+      "fc_promedio_centesimas": 11551,
+      "oraculo_esperado": {
+        "maxima": 165,
+        "lim_inf": 99.0,
+        "lim_sup": 115.5,
+        "clasificacion": "Superior"
+      }
+    },
+    {
+      "codigo_simulado": "SIM60",
+      "username": "perfil_sim_06",
+      "fecha_sesion": "2026-10-29",
+      "tipo_actividad": "Caminata",
+      "edad_sesion": 56,
+      "duracion_str": "42",
+      "promedio_str": "114.8",
+      "duracion_centiminutos": 4200,
+      "fc_promedio_centesimas": 11480,
+      "oraculo_esperado": {
+        "maxima": 164,
+        "lim_inf": 98.4,
+        "lim_sup": 114.8,
+        "clasificacion": "Dentro"
+      }
+    }
+  ],
+  "inventario_control": {
+    "perfil_sim_01": {
+      "total_sesiones": 10,
+      "total_minutos": 295.78,
+      "duracion_cent_total": 29578,
+      "dias_distintos": 7,
+      "dias_vacios_en_30d": 23,
+      "dias_multiples": [
+        "2026-10-01",
+        "2026-10-03",
+        "2026-10-15"
+      ]
+    },
+    "perfil_sim_02": {
+      "total_sesiones": 10,
+      "total_minutos": 385.5,
+      "duracion_cent_total": 38550,
+      "dias_distintos": 9,
+      "dias_vacios_en_30d": 21,
+      "dias_multiples": [
+        "2026-10-10"
+      ]
+    },
+    "perfil_sim_03": {
+      "total_sesiones": 10,
+      "total_minutos": 372.75,
+      "duracion_cent_total": 37275,
+      "dias_distintos": 9,
+      "dias_vacios_en_30d": 21,
+      "dias_multiples": [
+        "2026-10-11"
+      ]
+    },
+    "perfil_sim_04": {
+      "total_sesiones": 10,
+      "total_minutos": 395.5,
+      "duracion_cent_total": 39550,
+      "dias_distintos": 9,
+      "dias_vacios_en_30d": 21,
+      "dias_multiples": [
+        "2026-10-16"
+      ]
+    },
+    "perfil_sim_05": {
+      "total_sesiones": 10,
+      "total_minutos": 399.0,
+      "duracion_cent_total": 39900,
+      "dias_distintos": 9,
+      "dias_vacios_en_30d": 21,
+      "dias_multiples": [
+        "2026-10-18"
+      ]
+    },
+    "perfil_sim_06": {
+      "total_sesiones": 10,
+      "total_minutos": 375.0,
+      "duracion_cent_total": 37500,
+      "dias_distintos": 9,
+      "dias_vacios_en_30d": 21,
+      "dias_multiples": [
+        "2026-10-22"
+      ]
+    }
+  }
+}
