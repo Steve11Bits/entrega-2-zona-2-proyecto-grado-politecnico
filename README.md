@@ -1,72 +1,40 @@
-# Zona 2 Tracker - Plataforma de Seguimiento Aeróbico
+# Plataforma Web para el Seguimiento de Entrenamiento Aeróbico (Zona 2)
 
-Plataforma web desarrollada en **Python (Flask)** y **SQLite** para el registro, consulta y análisis de sesiones de entrenamiento aeróbico (trote y caminata). 
+Prototipo web desarrollado en **Python (Flask)**, **SQLite** y **Chart.js** para registrar sesiones manuales de trote o caminata, comparar su frecuencia cardíaca promedio frente a una referencia teórica de Zona 2 (60 %–70 % de 220 menos la edad) y consultar históricos por sesión y por día.
 
-El sistema clasifica la frecuencia cardíaca promedio de cada sesión comparándola con una referencia teórica de Zona 2 (60% - 70% de la frecuencia cardíaca máxima estimada por edad), manteniendo un historial seguro por usuario. Proyecto desarrollado para la Institución Universitaria Politécnico Grancolombiano.
+Proyecto de grado individual del programa de Ingeniería de Software, Facultad de Ingeniería, Diseño e Innovación — Institución Universitaria Politécnico Grancolombiano.
 
-## 🚀 Características Principales
+- **Autor:** Steven Trejos Patiño (Código 100398737)
+- **Asesor:** Ing. Carlos David Seligmann Trujillo
+- **Repositorio:** https://github.com/Steve11Bits/entrega-2-zona-2-proyecto-grado-politecnico
 
-- **Gestión de Usuarios (UI01):** Autenticación y registro con contraseñas seguras usando hash (`Werkzeug`).
-- **CRUD de Sesiones (UI02, UI05):** Creación, lectura, corrección y eliminación (con confirmación) de sesiones de entrenamiento.
-- **Precisión Numérica:** Los datos de frecuencia y duración se calculan y persisten en la base de datos en formato de centésimas (multiplicados por 100) para evitar errores de redondeo en punto flotante durante la clasificación.
-- **Dashboard y Filtros (UI03):** Gráfica interactiva del historial de promedios vs límites de la Zona 2 utilizando **Chart.js**. Filtros por fecha (desde/hasta) y tipo de actividad.
-- **Resumen Diario (UI04):** Totalización de minutos y conteo de sesiones por día, agrupados de forma estricta sin promediar pulsaciones de actividades inconexas.
-- **Funcionamiento Offline (RNF05):** Las librerías de frontend (Chart.js) se alojan de forma local para garantizar el funcionamiento sin dependencia de CDNs.
+## Estructura del proyecto
 
-## 🛠️ Stack Tecnológico
+- `app.py`: rutas de Flask, control de acceso por sesión, protección contra falsificación de solicitudes en sitios cruzados (CSRF, *Cross-Site Request Forgery*) y operaciones transaccionales sobre SQLite.
+- `domain.py`: reglas de negocio centralizadas, validaciones de entrada con `Decimal` y cálculo exacto en enteros (centésimas) sin redondeo previo.
+- `schema.sql`: definición de las tablas `USUARIO` y `SESION_ENTRENAMIENTO`, clave foránea obligatoria e índice compuesto por usuario y fecha.
+- `templates/`: vistas HTML correspondientes a UI01–UI05 (`base.html`, `login.html`, `form.html`, `dashboard.html`, `daily.html`, `detail.html`).
+- `static/chart.js`: copia local de Chart.js para operar sin conexión a internet tras instalar las dependencias (cumplimiento de RNF05).
+- `download_assets.py`: script auxiliar para volver a descargar `static/chart.js` en caso necesario.
+- `data/generar_dataset_simulado.py` y `data/dataset_simulado_60_sesiones.json`: conjunto simulado reproducible de 6 perfiles ficticios y 60 sesiones válidas en 30 días, con oráculo aritmético independiente.
+- `tests/test_cp01_cp32.py`: suite automatizada que ejecuta los 32 casos de prueba (CP01–CP32) mediante `unittest` y el cliente de pruebas de Flask.
 
-- **Backend:** Python 3.x, Flask 3.0.0, Werkzeug
-- **Base de Datos:** SQLite3 (Motor relacional local)
-- **Frontend:** HTML5, CSS3 (Vanilla - Dark/Yellow Theme), Vanilla JavaScript
-- **Gráficas:** Chart.js
+## Entorno y versiones verificadas
 
-## ⚙️ Guía de Instalación y Ejecución Local
+- **Python:** 3.14.7
+- **Flask:** 3.0.0
+- **Werkzeug:** 3.0.0
+- **Jinja2:** 3.1.6
+- **Base de datos:** SQLite3 (incluida en Python, con `PRAGMA foreign_keys = ON`)
+- **Visualización:** Chart.js almacenado localmente en `static/chart.js`
 
-Profesor, a continuación detallo los pasos necesarios para que pueda ejecutar y evaluar el proyecto en su entorno local (Windows / Linux / Mac):
+## Guía de instalación, pruebas y ejecución local
 
-### 1. Preparar el directorio
-ubique su terminal en la carpeta raíz del proyecto (`zona2_project_v2`).
+Profesor, a continuación detallo los pasos para instalar las dependencias, ejecutar la batería de pruebas automatizadas y revisar la aplicación en su equipo local:
 
-### 2. Crear y activar el entorno virtual
-Para evitar conflictos con otras librerías de su sistema, se recomienda aislar las dependencias usando `venv`:
+### 1. Ubicar la terminal en el proyecto y activar el entorno virtual
 
-**En Windows (CMD/PowerShell):**
-```cmd
+**En Windows (PowerShell):**
+```powershell
 python -m venv venv
-venv\Scripts\activate
-```
-*(Nota: Si su instalación de Python utiliza MSYS2 o generó una estructura tipo Linux, el comando de activación será `venv\bin\activate.bat`)*.
-
-**En Linux / Mac / WSL:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Instalar las dependencias
-Una vez activado el entorno, por favor ejecute el siguiente comando para instalar Flask y Werkzeug:
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Descargar recursos locales (Cumplimiento de RNF05)
-Para asegurar que la plataforma y la renderización de las gráficas operen correctamente sin requerir conexión a internet, preparé un script que descarga la dependencia estática. Por favor, ejecútelo:
-```bash
-python download_assets.py
-```
-*(Este script descargará automáticamente la librería `chart.js` y la ubicará en la carpeta `/static`)*.
-
-### 5. Iniciar la aplicación
-Finalmente, puede levantar el servidor local con el siguiente comando:
-```bash
-python app.py
-```
-El servidor iniciará en el puerto 5000. Ya puede abrir su navegador de preferencia e ingresar a: **`http://127.0.0.1:5000`**
-
-*(Nota técnica: La base de datos `zona2.db` y sus respectivas tablas se generarán automáticamente durante el primer arranque de la aplicación, gracias a la función de inicialización integrada `init_db()`)*.
-
-## 🔒 Seguridad y Arquitectura
-
-- **Rutas Protegidas:** El sistema valida la propiedad de cada registro cruzando la información con el `usuario_id` extraído directamente de la sesión activa del servidor, evitando que se puedan consultar o modificar datos ajenos manipulando los parámetros de la URL.
-- **Consultas Parametrizadas:** Toda interacción con la base de datos SQLite se realiza a través de consultas con parámetros seguros para prevenir inyecciones SQL.
-- **Validación de Integridad:** Se habilitó explícitamente el control de llaves foráneas (`PRAGMA foreign_keys = ON`) a nivel de SQLite para garantizar la integridad referencial de los datos.
+.\venv\Scripts\Activate.ps1
